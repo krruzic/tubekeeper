@@ -43,14 +43,16 @@ class ChannelService:
         if existing:
             raise ValueError("Channel already exists")
 
-        channel: Channel = Channel(**channel_info)
+        channel: Channel = Channel(**channel_info, user_id=user_id)
         self.db.add(channel)
         await self.db.flush()
         await self.db.refresh(channel)
 
         self.worker.enqueue(
             RefreshChannelTask(
-                youtube_channel_id=channel_info["youtube_id"], channel_id=channel.id
+                youtube_channel_id=channel_info["youtube_id"],
+                channel_id=channel.id,
+                user_id=user_id,
             )
         )
         return channel

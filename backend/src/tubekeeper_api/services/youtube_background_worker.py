@@ -44,6 +44,7 @@ class GetChannelVideosTask:
 class RefreshChannelTask:
     youtube_channel_id: str
     channel_id: int
+    user_id: int
     since: Optional[datetime] = None
     callback: Optional[callable] = None
     type: TaskType = TaskType.REFRESH_CHANNEL
@@ -177,7 +178,11 @@ class YouTubeBackgroundWorker:
                                     setattr(existing, key, value)
                         else:
                             logger.info(f"Adding video %s", video_data["youtube_id"])
-                            video = Video(channel_id=task.channel_id, **video_data)
+                            video = Video(
+                                channel_id=task.channel_id,
+                                user_id=task.user_id,
+                                **video_data,
+                            )
                             db.add(video)
 
                         await db.commit()
@@ -240,7 +245,9 @@ class YouTubeBackgroundWorker:
                                                     setattr(existing, key, value)
                                         else:
                                             video = Video(
-                                                channel_id=channel.id, **video_data
+                                                channel_id=channel.id,
+                                                **video_data,
+                                                user_id=channel.user_id,
                                             )
                                             channel_db.add(video)
                                             new_videos += 1

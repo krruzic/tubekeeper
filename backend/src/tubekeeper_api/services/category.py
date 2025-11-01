@@ -99,7 +99,7 @@ class CategoryService:
         for channel_id in valid_channel_ids:
             if channel_id not in existing_ids:
                 assignment = ChannelCategory(
-                    channel_id=channel_id, category_id=category_id
+                    channel_id=channel_id, category_id=category_id, user_id=user_id
                 )
                 self.db.add(assignment)
                 added += 1
