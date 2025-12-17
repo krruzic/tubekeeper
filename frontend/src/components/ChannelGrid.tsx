@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../api';
+import { api, API_BASE } from '../api';
 import type { Channel, Category } from '../types';
 import CategoryModal from './CategoryModal';
 import ChannelModal from './ChannelModal';
@@ -116,7 +116,7 @@ export default function ChannelGrid({ channels, categories, onRefresh }: Channel
                 onClick={() => navigate(`/channel/${channel.id}`)}
               >
                 <img
-                  src={channel.thumbnail_url || '/placeholder.jpg'}
+                  src={`${API_BASE}/proxy/channel?icon=${encodeURIComponent(channel.thumbnail_url)}` || '/placeholder.jpg'}
                   alt={channel.name}
                   className="w-full aspect-video object-cover"
                 />

@@ -29,4 +29,5 @@ jwt_auth = JWTAuth[User](
     retrieve_user_handler=retrieve_user_from_token,
     token_secret=settings.jwt_secret,
     default_token_expiration=timedelta(days=7),
+    exclude=["schema"],
 )

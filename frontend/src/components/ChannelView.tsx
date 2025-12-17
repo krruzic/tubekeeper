@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
-import { api } from '../api';
+import { api, API_BASE } from '../api';
 import VideoGrid from './VideoGrid';
 import type { Channel, Video, Stats } from '../types';
 
@@ -99,7 +99,7 @@ export default function ChannelView({ channels, onVideoClick, stats }: ChannelVi
         <div className="flex items-center gap-4 mb-4">
           {channel.thumbnail_url && (
             <img
-              src={channel.thumbnail_url}
+              src={`${API_BASE}/proxy/channel?icon=${encodeURIComponent(channel.thumbnail_url)}` || '/placeholder.jpg'}
               alt={channel.name}
               className="w-16 h-16 rounded-full"
             />

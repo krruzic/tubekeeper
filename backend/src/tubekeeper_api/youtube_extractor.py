@@ -3,7 +3,7 @@ import logging
 import re
 import time
 from collections.abc import Generator
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
 import yt_dlp
@@ -84,8 +84,8 @@ class YouTubeExtractor:
                 time.sleep(0.2)
 
                 if since and video_data.get("upload_date"):
-                    upload_datetime = video_data["upload_date"]
-                    if upload_datetime < since:
+                    upload_datetime: datetime = video_data["upload_date"]
+                    if upload_datetime.date() < (since.date() - timedelta(days=1)):
                         break
 
                 video_data["playlist_source"] = playlist_source

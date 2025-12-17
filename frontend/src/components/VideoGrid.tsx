@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Video } from '../types';
+import { API_BASE } from '../api';
 
 interface VideoGridProps {
   videos: Video[];
@@ -45,7 +46,7 @@ export default function VideoGrid({ videos, onVideoClick, lastVisitTime }: Video
         >
           <div className="relative overflow-hidden">
             <img
-              src={video.thumbnail_url || '/placeholder.jpg'}
+              src={`${API_BASE}/proxy/thumbnail?id=${encodeURIComponent(video.thumbnail_url)}` || '/placeholder.jpg'}
               alt={video.title}
               className={`w-full aspect-video object-cover ${video.watched ? 'blur-sm' : ''}`}
             />

@@ -15,6 +15,7 @@ from tubekeeper_api.auth import jwt_auth
 from tubekeeper_api.database import engine, get_db, run_sync_migrations
 from tubekeeper_api.routes.category import CategoryController
 from tubekeeper_api.routes.channel import ChannelController
+from tubekeeper_api.routes.proxy import ProxyController
 from tubekeeper_api.routes.system import SystemController
 from tubekeeper_api.routes.user import UserController
 from tubekeeper_api.routes.video import DownloadController, VideoController
@@ -56,6 +57,7 @@ app = Litestar(
         CategoryController,
         SystemController,
         UserController,
+        ProxyController,
     ],
     dependencies={
         "db": Provide(get_db),

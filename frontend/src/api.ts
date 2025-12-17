@@ -10,7 +10,7 @@ import type {
   AuthToken,
 } from "./types";
 
-const API_BASE = "http://localhost:8000/api";
+export const API_BASE = "http://localhost:8111/api";
 
 async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
